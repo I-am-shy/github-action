@@ -3,7 +3,7 @@
 
 ## PR 文本审核
 
-`.github/workflows/pr.yml` 会在 pull request（PR）创建、更新、重新打开或从草稿转为可审核状态时调用 agent-review 服务，审核新增或修改的文本，并发表为 PR 评论。
+`.github/workflows/pr.yml` 会在目标分支为 `main` 的 pull request（PR）创建、更新、重新打开或从草稿转为可审核状态时调用 agent-review 服务，审核新增或修改的文本，并发表为 PR 评论。
 
 - 工作流仅监控 `.md` 和 `.mdx` 文件变更。
 - 服务根地址默认为 `https://local.shyshi.top` 。可在仓库变量 `REVIEW_SERVICE_URL` 中配置其他地址，工作流会调用该地址的 `/review` 接口。

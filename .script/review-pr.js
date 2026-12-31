@@ -1,3 +1,12 @@
+/**
+ * PR 文本审核脚本。
+ *
+ * 环境变量：
+ * - REVIEW_SERVICE_URL：审核服务基础地址（例如 https://local.shyshi.top），由 pr.yml
+ *   通过环境变量注入；脚本会向 `${REVIEW_SERVICE_URL}/review` 发起审核请求。
+ * - GITHUB_TOKEN：由 GitHub Actions 提供，用于读取 PR diff、创建或更新评论。
+ * - REVIEW_API_TOKEN：可选，审核服务开启鉴权时使用。
+ */
 const fs = require('node:fs');
 
 const REVIEW_MARKER = '<!-- agent-review -->';

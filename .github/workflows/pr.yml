@@ -1,8 +1,10 @@
 name: PR 文本审核
 
 on:
-  # 在 PR 创建、同步、重新打开或从草稿状态转为可审核状态时触发
+  # 仅当 PR 的目标分支为 main，且创建、同步、重新打开或从草稿转为可审核状态时触发
   pull_request:
+    branches:
+      - main
     types: [opened, synchronize, reopened, ready_for_review]
     paths:
       - '*.md'
